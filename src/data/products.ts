@@ -93,6 +93,14 @@ export const STORE_INFO = {
   email: 'sales@brixo.lk',
   hours: 'Mon - Sat: 9:00 AM - 7:00 PM | Sun: 10:00 AM - 4:00 PM',
   freeShippingThreshold: 50000,
+  socials: {
+    facebook: 'https://www.facebook.com/brixocomputers?mibextid=ZbWKwL',
+    instagram: 'https://www.instagram.com/brixocomputers?gwpx=eG90M2FzZ2J2Y3Zi',
+    youtube: 'https://youtube.com/@brixocomputers?si=2kKQRI8-lkxQO0_o',
+    tiktok:
+      'https://www.tiktok.com/@brixocomputer?_r=1&_d=e19h3gl6ef0c3j&sec_uid=MS4wLjABAAAA68cch0dbbaTbgVWjGxA7NlH0G0ytBzUP6R7aGtXtvR3Dcc8bynqICT6rosx498_9&share_author_id=7605959170046903304&sharer_language=en&source=h5_m&u_code=dglcl0a82m57m2&timestamp=1796786614&user_id=6923650678594683909&sec_user_id=MS4wLjABAAAAYqSZt9d9wp50jODEX8Mxyoa9Rcmc28jhUtQMALUb35-dl1ldKBSlr_OVjDWL4Pti&item_author_type=2&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7643952300637669128&share_link_id=d2fa781e-5293-4ffd-a216-233e0ec2c6d3&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b6880%2Cb5836&social_share_type=5&share_enter_from=others_homepage&item_author_type=2&enable_checksum=1',
+    whatsapp: 'https://wa.me/message/YXUFCONI3CCCA1',
+  },
 };
 
 export const CATEGORIES = [

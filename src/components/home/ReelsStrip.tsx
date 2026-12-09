@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Play } from 'lucide-react';
+import { STORE_INFO } from '@/data/products';
 
 export function ReelsStrip() {
   const reels = [
@@ -38,7 +39,7 @@ export function ReelsStrip() {
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
               </svg>
-              <span>@brixo.lk on Instagram & TikTok</span>
+              <span>@brixocomputers on Instagram & TikTok</span>
             </div>
             <h2 className="section-title">Latest Reels & Tech Benchmarks</h2>
             <p className="section-subtitle">
@@ -46,21 +47,31 @@ export function ReelsStrip() {
             </p>
           </div>
 
-          <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="section-link"
-          >
-            <span>Follow @brixo.lk</span>
-          </a>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <a
+              href={STORE_INFO.socials.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="section-link"
+            >
+              <span>Follow on Instagram</span>
+            </a>
+            <a
+              href={STORE_INFO.socials.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="section-link"
+            >
+              <span>Follow on TikTok</span>
+            </a>
+          </div>
         </div>
 
         <div className="reels-grid">
           {reels.map((reel, i) => (
             <a
               key={i}
-              href="https://instagram.com"
+              href={i % 2 === 0 ? STORE_INFO.socials.instagram : STORE_INFO.socials.tiktok}
               target="_blank"
               rel="noopener noreferrer"
               className="reel-card"

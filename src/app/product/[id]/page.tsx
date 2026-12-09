@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { PRODUCTS, Product, formatLKR, calculateKokoInstallment } from '@/data/products';
+import { PRODUCTS, Product, STORE_INFO, formatLKR, calculateKokoInstallment } from '@/data/products';
 import { useStore } from '@/context/StoreContext';
 import { ProductCard } from '@/components/ui/ProductCard';
 import {
@@ -78,8 +78,7 @@ export default function ProductDetailPage() {
   };
 
   const handleWhatsAppOrder = () => {
-    const msg = `Hi Brixo Computers! I would like to order: ${product.name} (SKU: ${product.id}) at Cash Price ${formatLKR(product.cashPrice)}.`;
-    window.open(`https://wa.me/94771234567?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(STORE_INFO.socials.whatsapp, '_blank', 'noopener,noreferrer');
   };
 
   const relatedProducts = PRODUCTS.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);

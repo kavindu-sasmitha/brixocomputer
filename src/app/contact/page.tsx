@@ -84,12 +84,12 @@ export default function ContactPage() {
                   <div>
                     <strong>WhatsApp Direct: </strong>
                     <a
-                      href="https://wa.me/94771234567"
+                      href={STORE_INFO.socials.whatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ color: '#25D366', fontWeight: 600 }}
                     >
-                      {STORE_INFO.whatsapp} (Instant Chat)
+                      WhatsApp Business (Instant Chat)
                     </a>
                   </div>
                 </div>

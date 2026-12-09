@@ -80,7 +80,7 @@ export function Footer() {
             <div className="social-links">
               {/* Facebook */}
               <a
-                href="https://facebook.com"
+                href={STORE_INFO.socials.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-btn"
@@ -93,7 +93,7 @@ export function Footer() {
 
               {/* Instagram */}
               <a
-                href="https://instagram.com"
+                href={STORE_INFO.socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-btn"
@@ -108,7 +108,7 @@ export function Footer() {
 
               {/* YouTube */}
               <a
-                href="https://youtube.com"
+                href={STORE_INFO.socials.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-btn"
@@ -119,9 +119,22 @@ export function Footer() {
                 </svg>
               </a>
 
+              {/* TikTok */}
+              <a
+                href={STORE_INFO.socials.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-btn"
+                aria-label="TikTok"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/>
+                </svg>
+              </a>
+
               {/* WhatsApp */}
               <a
-                href="https://wa.me/94771234567"
+                href={STORE_INFO.socials.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-btn"

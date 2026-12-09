@@ -5,9 +5,7 @@ import { MessageCircle } from 'lucide-react';
 import { STORE_INFO } from '@/data/products';
 
 export function FloatingWhatsApp() {
-  const whatsappUrl = `https://wa.me/94771234567?text=${encodeURIComponent(
-    'Hi Brixo Computers! I would like to inquire about laptops / custom PC builds / availability.'
-  )}`;
+  const whatsappUrl = STORE_INFO.socials.whatsapp;
 
   return (
     <a

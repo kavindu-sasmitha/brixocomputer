@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { SERVICES, formatLKR } from '@/data/products';
+import { SERVICES, STORE_INFO, formatLKR } from '@/data/products';
 import { useStore } from '@/context/StoreContext';
 import {
   Wrench,
@@ -191,7 +191,7 @@ export default function ServicesPage() {
               <div style={{ borderTop: '1px solid #1C1C1C', paddingTop: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: '14px', fontWeight: 800, color: '#FFFFFF' }}>{srv.price}</span>
                 <a
-                  href={`https://wa.me/94771234567?text=Hi%20Brixo!%20I%20want%20to%20book%20service:%20${encodeURIComponent(srv.title)}`}
+                  href={STORE_INFO.socials.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline btn-cut-sm"

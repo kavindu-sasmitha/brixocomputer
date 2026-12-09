@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
-import { formatLKR, calculateKokoInstallment } from '@/data/products';
+import { STORE_INFO, formatLKR, calculateKokoInstallment } from '@/data/products';
 import {
   CheckCircle2,
   CreditCard,
@@ -486,7 +486,7 @@ export default function CheckoutPage() {
 
               <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
                 <a
-                  href={`https://wa.me/94771234567?text=Hi%20Brixo!%20I%20just%20placed%20order%20${orderNumber}`}
+                  href={STORE_INFO.socials.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-accent btn-cut"
