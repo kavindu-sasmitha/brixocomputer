@@ -3,9 +3,15 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Product, formatLKR, calculateKokoInstallment } from '@/data/products';
+import {
+  Product,
+  formatLKR,
+  calculateKokoInstallment,
+  buildWhatsAppUrl,
+  buildProductWhatsAppMessage,
+} from '@/data/products';
 import { useStore } from '@/context/StoreContext';
-import { Eye, Heart, GitCompare, ShoppingBag, Star, BellRing } from 'lucide-react';
+import { Eye, Heart, GitCompare, ShoppingBag, Star, BellRing, MessageCircle } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
@@ -148,22 +154,56 @@ export function ProductCard({ product }: ProductCardProps) {
           <span>or 3 X <span className="koko-price">{formatLKR(kokoInstallment)}</span></span>
         </div>
 
-        {/* CTA Button */}
-        {product.inStock ? (
-          <button
-            className="btn btn-primary card-cta-btn"
-            onClick={() => addToCart(product, 1)}
+        {/* CTA Buttons */}
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'stretch' }}>
+          {product.inStock ? (
+            <button
+              className="btn btn-primary card-cta-btn"
+              style={{ flex: 1 }}
+              onClick={() => addToCart(product, 1)}
+            >
+              <ShoppingBag size={14} /> Add to Cart
+            </button>
+          ) : (
+            <button
+              className="btn btn-outline card-cta-btn"
+              style={{ flex: 1 }}
+              onClick={() => showToast(`We will notify you when "${product.name}" is back in stock!`, 'info')}
+            >
+              <BellRing size={14} /> Notify Me
+            </button>
+          )}
+          <a
+            href={buildWhatsAppUrl(
+              product.inStock
+                ? buildProductWhatsAppMessage(product, 1)
+                : `Hi Brixo Computers! Is "${product.name}" (${product.id}) available or when will it be restocked?`
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn card-cta-btn"
+            title={product.inStock ? 'Order via WhatsApp' : 'Inquire via WhatsApp'}
+            aria-label={
+              product.inStock
+                ? `Order ${product.name} via WhatsApp`
+                : `Inquire about ${product.name} via WhatsApp`
+            }
+            style={{
+              width: 'auto',
+              padding: '10px 12px',
+              backgroundColor: '#25D366',
+              color: '#FFFFFF',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '5px',
+              flexShrink: 0,
+            }}
           >
-            <ShoppingBag size={14} /> Add to Cart
-          </button>
-        ) : (
-          <button
-            className="btn btn-outline card-cta-btn"
-            onClick={() => showToast(`We will notify you when "${product.name}" is back in stock!`, 'info')}
-          >
-            <BellRing size={14} /> Notify Me
-          </button>
-        )}
+            <MessageCircle size={15} />
+            {product.inStock && <span>Order</span>}
+          </a>
+        </div>
       </div>
     </div>
   );

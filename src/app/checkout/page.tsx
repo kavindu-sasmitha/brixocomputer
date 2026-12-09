@@ -4,7 +4,14 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
-import { STORE_INFO, formatLKR, calculateKokoInstallment } from '@/data/products';
+import {
+  STORE_INFO,
+  formatLKR,
+  calculateKokoInstallment,
+  buildWhatsAppUrl,
+  buildCartWhatsAppMessage,
+  WhatsAppCartLineItem,
+} from '@/data/products';
 import {
   CheckCircle2,
   CreditCard,
@@ -38,6 +45,8 @@ export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'koko' | 'mintpay' | 'bank' | 'cod'>('koko');
   const [isOrderPlaced, setIsOrderPlaced] = useState<boolean>(false);
   const [orderNumber, setOrderNumber] = useState<string>('');
+  const [placedOrderItems, setPlacedOrderItems] = useState<WhatsAppCartLineItem[]>([]);
+  const [placedOrderTotal, setPlacedOrderTotal] = useState<number>(0);
 
   const shippingCost = shippingMethod === 'pickup' ? 0 : shippingMethod === 'express' ? 950 : 650;
   const finalTotal = cartTotal + shippingCost;
@@ -50,11 +59,27 @@ export default function CheckoutPage() {
   const handlePlaceOrder = (e: React.FormEvent) => {
     e.preventDefault();
     const newOrderNo = `BX-${Math.floor(100000 + Math.random() * 900000)}`;
+    setPlacedOrderItems(cart);
+    setPlacedOrderTotal(finalTotal);
     setOrderNumber(newOrderNo);
     setIsOrderPlaced(true);
     clearCart();
     showToast(`Order #${newOrderNo} placed successfully!`, 'success');
   };
+
+  const orderWhatsAppUrl = buildWhatsAppUrl(
+    [
+      buildCartWhatsAppMessage(
+        placedOrderItems,
+        placedOrderTotal,
+        `Hi Brixo Computers! I just placed order *${orderNumber}*:`
+      ),
+      '',
+      `*Customer:* ${formData.fullName} (${formData.phone})`,
+      `*Address:* ${formData.address}, ${formData.city} (${formData.district})`,
+      `*Payment:* ${paymentMethod.toUpperCase()}`,
+    ].join('\n')
+  );
 
   return (
     <div style={{ padding: '30px 0 80px' }}>
@@ -486,12 +511,13 @@ export default function CheckoutPage() {
 
               <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
                 <a
-                  href={STORE_INFO.socials.whatsapp}
+                  href={orderWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-accent btn-cut"
+                  style={{ backgroundColor: '#25D366' }}
                 >
-                  <MessageCircle size={16} /> WhatsApp Support
+                  <MessageCircle size={16} /> Send Order via WhatsApp
                 </a>
                 <Link href="/" className="btn btn-outline btn-cut">
                   Back to Store

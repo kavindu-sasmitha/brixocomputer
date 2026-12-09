@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { SERVICES, STORE_INFO, formatLKR } from '@/data/products';
+import { SERVICES, formatLKR, buildWhatsAppUrl } from '@/data/products';
 import { useStore } from '@/context/StoreContext';
 import {
   Wrench,
@@ -191,7 +191,9 @@ export default function ServicesPage() {
               <div style={{ borderTop: '1px solid #1C1C1C', paddingTop: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: '14px', fontWeight: 800, color: '#FFFFFF' }}>{srv.price}</span>
                 <a
-                  href={STORE_INFO.socials.whatsapp}
+                  href={buildWhatsAppUrl(
+                    `Hi Brixo Computers! I would like to book this service: *${srv.title}* (${srv.price}).`
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline btn-cut-sm"

@@ -4,8 +4,14 @@ import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
-import { formatLKR, calculateKokoInstallment, STORE_INFO } from '@/data/products';
-import { X, Trash2, ShoppingBag, ArrowRight, Truck, CheckCircle } from 'lucide-react';
+import {
+  formatLKR,
+  calculateKokoInstallment,
+  STORE_INFO,
+  buildWhatsAppUrl,
+  buildCartWhatsAppMessage,
+} from '@/data/products';
+import { X, Trash2, ShoppingBag, ArrowRight, Truck, CheckCircle, MessageCircle } from 'lucide-react';
 
 export function CartDrawer() {
   const {
@@ -210,6 +216,24 @@ export function CartDrawer() {
               >
                 Proceed to Checkout <ArrowRight size={16} />
               </button>
+              <a
+                href={buildWhatsAppUrl(
+                  buildCartWhatsAppMessage(
+                    cart,
+                    remainingForFreeShipping === 0 ? cartTotal : cartTotal + 750
+                  )
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-cut-sm"
+                style={{
+                  backgroundColor: '#25D366',
+                  color: '#FFFFFF',
+                  fontWeight: 700,
+                }}
+              >
+                <MessageCircle size={15} /> Order Cart via WhatsApp
+              </a>
               <button
                 className="btn btn-outline btn-cut-sm"
                 onClick={handleViewCartClick}

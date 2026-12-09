@@ -4,7 +4,13 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
-import { formatLKR, calculateKokoInstallment, STORE_INFO } from '@/data/products';
+import {
+  formatLKR,
+  calculateKokoInstallment,
+  STORE_INFO,
+  buildWhatsAppUrl,
+  buildCartWhatsAppMessage,
+} from '@/data/products';
 import {
   Trash2,
   ArrowRight,
@@ -13,6 +19,7 @@ import {
   CheckCircle,
   Tag,
   ChevronRight,
+  MessageCircle,
 } from 'lucide-react';
 
 export default function CartPage() {
@@ -285,6 +292,22 @@ export default function CartPage() {
                 >
                   Proceed to 3-Step Checkout <ArrowRight size={16} />
                 </button>
+
+                <a
+                  href={buildWhatsAppUrl(buildCartWhatsAppMessage(cart, finalTotal))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-cut-sm"
+                  style={{
+                    width: '100%',
+                    marginTop: '10px',
+                    backgroundColor: '#25D366',
+                    color: '#FFFFFF',
+                    fontWeight: 700,
+                  }}
+                >
+                  <MessageCircle size={16} /> Order via WhatsApp
+                </a>
               </div>
             </div>
           </div>

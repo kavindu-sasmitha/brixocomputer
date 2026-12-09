@@ -2,10 +2,12 @@
 
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
-import { STORE_INFO } from '@/data/products';
+import { buildWhatsAppUrl } from '@/data/products';
 
 export function FloatingWhatsApp() {
-  const whatsappUrl = STORE_INFO.socials.whatsapp;
+  const whatsappUrl = buildWhatsAppUrl(
+    'Hi Brixo Computers! I would like to inquire about laptops / custom PC builds / availability.'
+  );
 
   return (
     <a

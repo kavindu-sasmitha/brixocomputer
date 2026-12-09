@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Wrench, Zap, Cpu, ArrowRight } from 'lucide-react';
-import { STORE_INFO } from '@/data/products';
+import { buildWhatsAppUrl } from '@/data/products';
 
 export function ServicesStrip() {
   return (
@@ -28,7 +28,9 @@ export function ServicesStrip() {
             <ArrowRight size={16} />
           </Link>
           <a
-            href={STORE_INFO.socials.whatsapp}
+            href={buildWhatsAppUrl(
+              'Hi Brixo Computers! I need a repair / thermal service / hardware upgrade consultation.'
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-outline btn-cut"

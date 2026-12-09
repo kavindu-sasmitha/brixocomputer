@@ -3,7 +3,14 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { PRODUCTS, Product, STORE_INFO, formatLKR, calculateKokoInstallment } from '@/data/products';
+import {
+  PRODUCTS,
+  Product,
+  formatLKR,
+  calculateKokoInstallment,
+  buildWhatsAppUrl,
+  buildProductWhatsAppMessage,
+} from '@/data/products';
 import { useStore } from '@/context/StoreContext';
 import { ProductCard } from '@/components/ui/ProductCard';
 import {
@@ -78,7 +85,14 @@ export default function ProductDetailPage() {
   };
 
   const handleWhatsAppOrder = () => {
-    window.open(STORE_INFO.socials.whatsapp, '_blank', 'noopener,noreferrer');
+    const baseMsg = buildProductWhatsAppMessage(product, quantity, {
+      color: selectedColor,
+      ram: selectedRam,
+      storage: selectedStorage,
+    });
+    const fullMsg =
+      typeof window !== 'undefined' ? `${baseMsg}\n*Link:* ${window.location.href}` : baseMsg;
+    window.open(buildWhatsAppUrl(fullMsg), '_blank', 'noopener,noreferrer');
   };
 
   const relatedProducts = PRODUCTS.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
@@ -709,6 +723,13 @@ export default function ProductDetailPage() {
                 onClick={handleBuyNow}
               >
                 <Zap size={14} /> Buy Now
+              </button>
+              <button
+                className="btn btn-cut-sm"
+                onClick={handleWhatsAppOrder}
+                style={{ backgroundColor: '#25D366', color: '#FFFFFF' }}
+              >
+                <MessageCircle size={14} /> WhatsApp
               </button>
             </div>
           </div>

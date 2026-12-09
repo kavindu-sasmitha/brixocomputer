@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useStore } from '@/context/StoreContext';
-import { STORE_INFO, CATEGORIES } from '@/data/products';
+import { STORE_INFO, CATEGORIES, buildWhatsAppUrl } from '@/data/products';
 import {
   MapPin,
   Phone,
@@ -134,7 +134,7 @@ export function Footer() {
 
               {/* WhatsApp */}
               <a
-                href={STORE_INFO.socials.whatsapp}
+                href={buildWhatsAppUrl('Hi Brixo Computers! I would like to inquire about your products.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-btn"

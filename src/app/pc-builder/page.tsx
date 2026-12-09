@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { PC_BUILDER_PARTS, BuilderPart, formatLKR } from '@/data/products';
+import { PC_BUILDER_PARTS, BuilderPart, formatLKR, buildWhatsAppUrl } from '@/data/products';
 import { useStore } from '@/context/StoreContext';
 import {
   Cpu,
@@ -17,6 +17,7 @@ import {
   ChevronRight,
   Plus,
   Trash2,
+  MessageCircle,
 } from 'lucide-react';
 
 interface SelectedBuild {
@@ -122,6 +123,30 @@ export default function PcBuilderPage() {
     showToast('Custom Rig added to cart! Assembly is 100% FREE.', 'success');
   };
 
+  const handleOrderBuildViaWhatsApp = () => {
+    const selectedEntries = slots
+      .map((slot) => {
+        const part = selectedBuild[slot.id as keyof SelectedBuild];
+        return part ? `- *${slot.name}:* ${part.name} (${formatLKR(part.price)})` : null;
+      })
+      .filter(Boolean);
+
+    if (selectedEntries.length === 0) {
+      showToast('Please select components before ordering via WhatsApp', 'warning');
+      return;
+    }
+
+    const msg = [
+      'Hi Brixo Computers! I would like to order this Custom PC Build:',
+      '',
+      ...selectedEntries,
+      '',
+      `*Estimated Cash Total:* ${formatLKR(totalPrice)}`,
+    ].join('\n');
+
+    window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <div style={{ padding: '30px 0 80px' }}>
       <div className="container">
@@ -160,7 +185,31 @@ export default function PcBuilderPage() {
             {slots.map((slot) => {
               const selected = selectedBuild[slot.id as keyof SelectedBuild];
 
-              return (
+              const handleOrderBuildViaWhatsApp = () => {
+    const selectedEntries = slots
+      .map((slot) => {
+        const part = selectedBuild[slot.id as keyof SelectedBuild];
+        return part ? `- *${slot.name}:* ${part.name} (${formatLKR(part.price)})` : null;
+      })
+      .filter(Boolean);
+
+    if (selectedEntries.length === 0) {
+      showToast('Please select components before ordering via WhatsApp', 'warning');
+      return;
+    }
+
+    const msg = [
+      'Hi Brixo Computers! I would like to order this Custom PC Build:',
+      '',
+      ...selectedEntries,
+      '',
+      `*Estimated Cash Total:* ${formatLKR(totalPrice)}`,
+    ].join('\n');
+
+    window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+  };
+
+  return (
                 <div
                   key={slot.id}
                   style={{
@@ -308,6 +357,19 @@ export default function PcBuilderPage() {
                   style={{ width: '100%' }}
                 >
                   <ShoppingBag size={18} /> Add Complete Rig to Cart
+                </button>
+
+                <button
+                  className="btn btn-cut-sm"
+                  onClick={handleOrderBuildViaWhatsApp}
+                  style={{
+                    width: '100%',
+                    backgroundColor: '#25D366',
+                    color: '#FFFFFF',
+                    fontWeight: 700,
+                  }}
+                >
+                  <MessageCircle size={16} /> Order Build via WhatsApp
                 </button>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>

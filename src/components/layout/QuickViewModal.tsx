@@ -3,8 +3,13 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useStore } from '@/context/StoreContext';
-import { formatLKR, calculateKokoInstallment } from '@/data/products';
-import { X, ShoppingBag, ShieldCheck, Star, ArrowRight } from 'lucide-react';
+import {
+  formatLKR,
+  calculateKokoInstallment,
+  buildWhatsAppUrl,
+  buildProductWhatsAppMessage,
+} from '@/data/products';
+import { X, ShoppingBag, ShieldCheck, Star, ArrowRight, MessageCircle } from 'lucide-react';
 
 export function QuickViewModal() {
   const { quickViewProduct, setQuickViewProduct, addToCart } = useStore();
@@ -225,6 +230,22 @@ export function QuickViewModal() {
                 <ShoppingBag size={16} /> Add to Cart
               </button>
             </div>
+
+            <a
+              href={buildWhatsAppUrl(buildProductWhatsAppMessage(quickViewProduct, quantity))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-cut-sm"
+              style={{
+                width: '100%',
+                marginTop: '12px',
+                backgroundColor: '#25D366',
+                color: '#FFFFFF',
+                fontWeight: 700,
+              }}
+            >
+              <MessageCircle size={16} /> Order via WhatsApp
+            </a>
 
             <div style={{ marginTop: '18px' }}>
               <Link

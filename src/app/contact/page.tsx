@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { STORE_INFO } from '@/data/products';
+import { STORE_INFO, buildWhatsAppUrl } from '@/data/products';
 import { useStore } from '@/context/StoreContext';
 import {
   MapPin,
@@ -84,12 +84,12 @@ export default function ContactPage() {
                   <div>
                     <strong>WhatsApp Direct: </strong>
                     <a
-                      href={STORE_INFO.socials.whatsapp}
+                      href={buildWhatsAppUrl('Hi Brixo Computers! I have an inquiry regarding your products.')}
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ color: '#25D366', fontWeight: 600 }}
                     >
-                      WhatsApp Business (Instant Chat)
+                      {STORE_INFO.whatsapp} (Instant Chat)
                     </a>
                   </div>
                 </div>

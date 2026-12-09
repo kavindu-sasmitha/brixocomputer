@@ -89,7 +89,8 @@ export const STORE_INFO = {
   tagline: 'Power Your Performance.',
   address: 'No. 142/B, Galle Road, Colombo 03, Sri Lanka',
   phone: '+94 11 258 9900',
-  whatsapp: '+94 77 123 4567',
+  whatsapp: '+94 76 260 5645',
+  whatsappNumber: '94762605645',
   email: 'sales@brixo.lk',
   hours: 'Mon - Sat: 9:00 AM - 7:00 PM | Sun: 10:00 AM - 4:00 PM',
   freeShippingThreshold: 50000,
@@ -99,7 +100,7 @@ export const STORE_INFO = {
     youtube: 'https://youtube.com/@brixocomputers?si=2kKQRI8-lkxQO0_o',
     tiktok:
       'https://www.tiktok.com/@brixocomputer?_r=1&_d=e19h3gl6ef0c3j&sec_uid=MS4wLjABAAAA68cch0dbbaTbgVWjGxA7NlH0G0ytBzUP6R7aGtXtvR3Dcc8bynqICT6rosx498_9&share_author_id=7605959170046903304&sharer_language=en&source=h5_m&u_code=dglcl0a82m57m2&timestamp=1796786614&user_id=6923650678594683909&sec_user_id=MS4wLjABAAAAYqSZt9d9wp50jODEX8Mxyoa9Rcmc28jhUtQMALUb35-dl1ldKBSlr_OVjDWL4Pti&item_author_type=2&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7643952300637669128&share_link_id=d2fa781e-5293-4ffd-a216-233e0ec2c6d3&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b6880%2Cb5836&social_share_type=5&share_enter_from=others_homepage&item_author_type=2&enable_checksum=1',
-    whatsapp: 'https://wa.me/message/YXUFCONI3CCCA1',
+    whatsapp: 'https://wa.me/94762605645',
   },
 };
 
@@ -837,4 +838,73 @@ export function formatLKR(amount: number): string {
 
 export function calculateKokoInstallment(price: number): number {
   return Math.round(price / 3);
+}
+
+/**
+ * Builds a WhatsApp Click-to-Chat URL targeting Brixo Computers' official WhatsApp Business number.
+ */
+export function buildWhatsAppUrl(message?: string): string {
+  const base = `https://wa.me/${STORE_INFO.whatsappNumber}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
+/**
+ * Formats a pre-filled WhatsApp order message for a single product.
+ */
+export function buildProductWhatsAppMessage(
+  product: Product,
+  quantity = 1,
+  options?: { color?: string; ram?: string; storage?: string }
+): string {
+  const selectedOptions = [options?.color, options?.ram, options?.storage].filter(Boolean);
+  const lines = [
+    'Hi Brixo Computers! I would like to buy this item:',
+    '',
+    `*Product:* ${product.name}`,
+    `*SKU:* ${product.id}`,
+    `*Quantity:* ${quantity}`,
+    `*Cash Price:* ${formatLKR(product.cashPrice)}`,
+  ];
+
+  if (quantity > 1) {
+    lines.push(`*Total:* ${formatLKR(product.cashPrice * quantity)}`);
+  }
+
+  if (selectedOptions.length > 0) {
+    lines.push(`*Options:* ${selectedOptions.join(' / ')}`);
+  }
+
+  return lines.join('\n');
+}
+
+export interface WhatsAppCartLineItem {
+  product: Product;
+  quantity: number;
+  selectedColor?: string;
+  selectedRam?: string;
+  selectedStorage?: string;
+}
+
+/**
+ * Formats a pre-filled WhatsApp order message for multiple cart items.
+ */
+export function buildCartWhatsAppMessage(
+  items: WhatsAppCartLineItem[],
+  total: number,
+  header = 'Hi Brixo Computers! I would like to order the following items:'
+): string {
+  const lines = [header, ''];
+
+  items.forEach((item, index) => {
+    const opts = [item.selectedColor, item.selectedRam, item.selectedStorage].filter(Boolean);
+    const optLabel = opts.length > 0 ? ` [${opts.join(' / ')}]` : '';
+    lines.push(
+      `${index + 1}. *${item.product.name}* (${item.product.id})${optLabel} x${item.quantity} — ${formatLKR(
+        item.product.cashPrice * item.quantity
+      )}`
+    );
+  });
+
+  lines.push('', `*Total Cash Price:* ${formatLKR(total)}`);
+  return lines.join('\n');
 }
